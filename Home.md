@@ -1,3 +1,16 @@
 Welcome to the 3C391_VLAcalibration wiki!
-My idea here to learn about the basics of calibration following the CASA tutorial available at https://casaguides.nrao.edu/index.php/VLA_Continuum_Tutorial_3C391-CASA6.4.1
+My idea here to learn about the basics of calibration following the CASA tutorial available at https://casaguides.nrao.edu/index.php/VLA_Continuum_Tutorial_3C391-CASA6.4.1.
+
+# About the source
+3C391 is a SN remnant, first obseved in 1969 by Caswell. It reveals a nonthermal spectrum, an extended brightness distribution and evidence of a shell structure. It also has an X-rays counterpart and traces of a cold gas cloud around it.
+
+# Outline of the procedure
+The observations actually contain several objects.
+J1331+3030 = 3C 286 will be used as a calibrator for amplitudes and for bandpass calibration
+J1822-0938 will serve as phase calibrator
+J0319+4130 = 3C 84 will serve as polarization calibrator
+3C391 C1--C7 contain 7 fields surrounding the SNR
+
+# Observation
+We start by getting basic info on the observation. We will run the listobs task to get observation time, frequency setup, source list, antenna locations.
 

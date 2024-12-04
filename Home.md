@@ -12,10 +12,14 @@ J0319+4130 = 3C 84 will serve as polarization calibrator
 3C391 C1--C7 contain 7 fields surrounding the SNR
 
 # Observation
-We start by getting basic info on the observation. We will run the listobs task to get observation time, frequency setup, source list, antenna locations. Find the output attached here below. Note that the first scans are dedicated to the calibrators. Also note that for this example we are going to work with a single spectral window.
+We start by getting basic info on the observation. We will run the listobs task to get observation time, frequency setup, source list, antenna locations. Find the output attached here below. Note that the first scans are dedicated to the calibrators. Also note that for this example we are going to work with a single spectral window. One antenna will need to be flagged because it doesn't have the C-and receiver.
 
 [3C391_listobs.txt](https://github.com/user-attachments/files/18015230/3C391_listobs.txt)
 
 We can run the task plotants to plot the antenna configuration.
 ![3C391_antenna_config](https://github.com/user-attachments/assets/14d8658c-dad2-4211-b4a1-f9c0ef1dff54)
+
+
+# Flagging
+We run three different rounds of flagging.
 

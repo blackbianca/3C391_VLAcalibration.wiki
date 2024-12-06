@@ -23,7 +23,7 @@ Note that for calibration we want to select antennas close to the center of the 
 
 ## Flagging
 Flagging starts from ruling out the data already reported as bad, if already reported. We set up
-`flagbackup=True` saves a copy of the existing set of flags before entering any new flag
-`mode='manual'` means that specific data are selected to be edited
-`scan='1'` means we only select the first scan
+* `flagbackup=True` saves a copy of the existing set of flags before entering any new flag
+* `mode='manual'` means that specific data are selected to be edited
+* `scan='1'` means we only select the first scan
 

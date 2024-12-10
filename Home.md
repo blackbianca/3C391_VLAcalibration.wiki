@@ -28,6 +28,9 @@ Flagging starts from ruling out the data already reported as bad, if already rep
 * `scan='1'` means we only select the first scan
 Running flagdata will display the outcome in the CASAlogger. Flags that existed for this dataset before running this are save into a file (_flagdata_1_). Say that from the observer's log we know antenna ea13 does not have a C-band receiver  and antenna ea15 had corrupted data. We therefore run `flagdata` again, but this time including `antenna='ea13,ea15'`. Keep in mind that antenna ea13 and antenna 13 are not the same antenna.
 
-It is known that the array need some time to settle down at the beginning of the scan, so we want to get rid of the initial samples from the start of each scan. This is known as quacking. We set `mode='quack'`, `quackinterval=10.0` and `quackmode='beg'`.
+It is known that the array need some time to settle down at the beginning of the scan, so we want to get rid of the initial samples from the start of each scan. This is known as quacking. We set `mode='quack'`, `quackinterval=10.0`, which means that we set the sampling time to 10 seconds and `quackmode='beg'`.
 
+Both manual and quack mode come from prior knowledge on flagging. Now we want to have a proper look at the data to see if something went wrong during this specific dataset. We run plotms to have a direct look at the visibilities. We only plot the left- and right-handed polarization correlation products. Cross-correlated terms will be zero, since we are observing non-polarized sources. Since we are only interested in correlation vs time, we average over all antennas, making plotting faster.
+
+[amp_phase.pdf](https://github.com/user-attachments/files/18078912/amp_phase.pdf)
 

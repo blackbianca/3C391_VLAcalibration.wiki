@@ -18,6 +18,7 @@ We start by getting basic info on the observation. We will run the `listobs` tas
 
 We can run the task `plotants` to plot the antenna configuration.
 ![3C391_antenna_config](https://github.com/user-attachments/assets/14d8658c-dad2-4211-b4a1-f9c0ef1dff54)
+
 Note that for calibration we want to select antennas close to the center of the array.
 
 
@@ -32,5 +33,5 @@ It is known that the array need some time to settle down at the beginning of the
 
 Both manual and quack mode come from prior knowledge on flagging. Now we want to have a proper look at the data to see if something went wrong during this specific dataset. We run plotms to have a direct look at the visibilities. We only plot the left- and right-handed polarization correlation products. Cross-correlated terms will be zero, since we are observing non-polarized sources. Since we are only interested in correlation vs time, we average over all antennas, making plotting faster.
 
-[amp_phase.pdf](https://github.com/user-attachments/files/18078912/amp_phase.pdf)
+![amp_phase](https://github.com/user-attachments/assets/e8900a9c-5d29-4e1f-b46a-c8d0d85971aa)
 

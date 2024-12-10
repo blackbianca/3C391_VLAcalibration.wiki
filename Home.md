@@ -37,6 +37,6 @@ Both manual and quack mode come from prior knowledge on flagging. Now we want to
 
 
 ***
-in the imag eher we show
+The plotms task shows the visibilities from the observation. 
 ***
 

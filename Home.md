@@ -35,3 +35,8 @@ Both manual and quack mode come from prior knowledge on flagging. Now we want to
 
 ![amp_phase](https://github.com/user-attachments/assets/e8900a9c-5d29-4e1f-b46a-c8d0d85971aa)
 
+
+***
+in the imag eher we show
+***
+

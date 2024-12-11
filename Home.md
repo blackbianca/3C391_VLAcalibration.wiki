@@ -68,6 +68,12 @@ First we need to correct for the antenna position by running `gencal`. NRAO moni
 Next step is to provide a flux density value for the amplitude calibrator J1331+3030. The scale is already saved into the `setjy` task, so w just need to run it.
 
 ### Initial Phase Calibration
-We need to do a quick round of phase calibration before going into bandpass calibration. The reason for that is to average over the small variations of phase with time in the bandpass, which may have a huge impact on bandpass calibration. Scans happening at different elevations may present different gain variations. We run `gaincal` to solve for phase versus time for the central channels on all three calibrators. This saves the gain solutions to a table. If we use `plotms` again, we can iterate through the solutions antenna by antenna. The only antenna displaying a weird output is antenna ea05, which phase is oscillating between two states. We add ea05 to flagged antennas, using `flagdata` again.
+We need to do a quick round of phase calibration before going into bandpass calibration. The reason for that is to average over the small variations of phase with time in the bandpass, which may have a huge impact on bandpass calibration. Scans happening at different elevations may present different gain variations. We run `gaincal` with `calmode='p'` to solve for phase versus time for the central channels on all three calibrators. This saves the gain solutions to a table. If we use `plotms` again, we can iterate through the solutions antenna by antenna. The only antenna displaying a weird output is antenna ea05, which phase is oscillating between two states. We add ea05 to flagged antennas, using `flagdata` again.
 
 We can now run gaincal again, but this time selecting the bandpass calibrator only, using the field entry. This is to save into a table the gain solutions for the bandpass calibrator, which we're gonna use later.
+
+### Delay Calibration
+Last thing to do before bandpass calibration: solving for antenna-based time delays. We run `gaincal` with `calmode='K'`.
+
+## Bandpass Calibration
+All observations with VLA are taken in spectral line mode, even if the science is targeted on the continuum. This mode requeires bandpass solution to account for gain variations with frequency.

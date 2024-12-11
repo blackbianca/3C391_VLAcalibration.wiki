@@ -44,8 +44,19 @@ some way to display the data:
 
 ![amp_vs_uvdist](https://github.com/user-attachments/assets/9252e1da-6ac0-4691-b627-cfd0eecad12d)
 
-This one is for field 0, which is a calibrator. Apart from the scatter, one can appreciate that amplitude distribution is pretty constant as a function of UV distance, which is baseline length. This means that the source we're observing is pointlike, since the FT of a point source, i.e. a delta function, is a constant function.
+This one is for field 0, which is for the bandpass calibrator calibrator. Apart from the scatter, one can appreciate that amplitude distribution is pretty constant as a function of UV distance, which is baseline length. This means that the source we're observing is pointlike, since the FT of a point source, i.e. a delta function, is a constant function.
 
 ![amp_vs_uvdist_target](https://github.com/user-attachments/assets/b37da985-985a-4a30-87e4-0ee725f53fb8)
 
 If we set the field to 8 (one of the pointings for the target) and produce the same plot we see visibilities decreasing with baseline legnth, indicating a highly resolved source. The baseline length where the visibility function reaches 1/2 of peak height can be an estimate for the angular size of the source, keeping in mind that angular scale[rad]$\propto$1/baselin in $\lambda$
+
+![phase_vs_freq_calibrator](https://github.com/user-attachments/assets/fb0fda14-9c9e-4ec8-b412-2985442ed8f2)
+
+Going back to the bandpass calibrator, we can display the phase vs frequency trend for a single baseline, which is linear. This means that there are delays to be calibrated for.
+
+![vis_vs_time_antenna](https://github.com/user-attachments/assets/e852a860-1f11-451a-abc6-3b0afc1d30a2)
+
+Finally, we can display all visibilities f ro a single antenna vs time, and see that flagging antennas ea13 and ea15 had some effect, as the visibilites there are missing. There are some missing chunks even with antennas 1, 6 and 13 (ea02, ea08, ea16). Antenna 3 (ea049 is missing the last scan, antenna 23 (ea26) ismissing several towards the end. None of these should be chosen as reference antenna during calibration (see below).
+
+# Finding solutions from the calibrator
+At this stage, we want to study the calibratos and find the correcting factors, to be applied to the target later.

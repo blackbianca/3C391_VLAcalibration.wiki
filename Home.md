@@ -6,10 +6,10 @@ My idea here to learn about the basics of calibration following the CASA tutoria
 
 # Outline of the procedure
 The observations actually contain several objects.
-**J1331+3030** = 3C 286 will be used as a **calibrator for amplitudes** and for bandpass calibration
-**J1822-0938** will serve as **phase calibrator**
-**J0319+4130** = 3C 84 will serve as **polarization calibrator**
-3C391 C1--C7 contain 7 fields surrounding the SNR
+* **J1331+3030** = 3C 286 will be used as a **calibrator for amplitudes** and for bandpass calibration
+* **J1822-0938** will serve as **phase calibrator**
+* **J0319+4130** = 3C 84 will serve as **polarization calibrator**
+* 3C391 C1--C7 contain 7 fields surrounding the SNR
 
 # Observations
 We start by getting basic info on the observation. We will run the `listobs` task to get observation time, frequency setup, source list, antenna locations. Find the output attached here below. Note that the first scans are dedicated to the calibrators. Also note that for this example we are going to work with a single spectral window. One antenna will need to be flagged because it doesn't have the C-and receiver.

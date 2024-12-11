@@ -6,9 +6,9 @@ My idea here to learn about the basics of calibration following the CASA tutoria
 
 # Outline of the procedure
 The observations actually contain several objects.
-J1331+3030 = 3C 286 will be used as a calibrator for amplitudes and for bandpass calibration
-J1822-0938 will serve as phase calibrator
-J0319+4130 = 3C 84 will serve as polarization calibrator
+**J1331+3030** = 3C 286 will be used as a **calibrator for amplitudes** and for bandpass calibration
+**J1822-0938** will serve as **phase calibrator**
+**J0319+4130** = 3C 84 will serve as **polarization calibrator**
 3C391 C1--C7 contain 7 fields surrounding the SNR
 
 # Observations
@@ -37,6 +37,15 @@ Both manual and quack mode come from prior knowledge on flagging. Now we want to
 
 
 ***
-The plotms task shows the visibilities from the observation. 
+The `plotms` task shows the visibilities from the observation. The last source observed, meaning the polarization calibrator **J0319+4130**, is shown in purple, and is the brightest one. The black visibilities belong instead to **J1331+3030**, the amplitude calibrator, which was observed both at the beginnning and a third way through the observation. Magenta identifies the complex gain calibrator **J1822-0938**. The other colors all identify the target, but with the 7 different pointings used. Calibration will reduce the scatter.
 ***
 
+some way to display the data:
+
+![amp_vs_uvdist](https://github.com/user-attachments/assets/9252e1da-6ac0-4691-b627-cfd0eecad12d)
+
+This one is for field 0, which is a calibrator. Apart from the scatter, one can appreciate that amplitude distribution is pretty constant as a function of UV distance, which is baseline length. This means that the source we're observing is pointlike, since the FT of a point source, i.e. a delta function, is a constant function.
+
+![amp_vs_uvdist_target](https://github.com/user-attachments/assets/b37da985-985a-4a30-87e4-0ee725f53fb8)
+
+If we set the field to 8 (one of the pointings for the target) and produce the same plot we see visibilities decreasing with baseline legnth, indicating a highly resolved source. The baseline length where the visibility function reaches 1/2 of peak height can be an estimate for the angular size of the source, keeping in mind that angular scale[rad]$\propto$1/baselin in $\lambda$

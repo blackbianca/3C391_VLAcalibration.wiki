@@ -58,9 +58,9 @@ Going back to the bandpass calibrator, we can display the phase vs frequency tre
 Finally, we can display all visibilities f ro a single antenna vs time, and see that flagging antennas ea13 and ea15 had some effect, as the visibilites there are missing. There are some missing chunks even with antennas 1, 6 and 13 (ea02, ea08, ea16). Antenna 3 (ea049 is missing the last scan, antenna 23 (ea26) is missing several towards the end. None of these should be chosen as reference antenna during calibration (see below).
 
 # Calibration
-The process of calibration can be further subdivided into pre-calibration steps and calibration itself. All the following steps will act on the calibrators, in order to get an estimate of the correction factors that will later be applied to target observation visibilities. Formally, this can be written in matrix form as: $\rho$
+The process of calibration can be further subdivided into pre-calibration steps and calibration itself. All the following steps will act on the calibrators, in order to get an estimate of the correction factors that will later be applied to target observation visibilities. Formally, this can be written in matrix form as:
 
-$V^{'}_{ij}(u,v,f)=b_{ij}[B_i(f,t)B^*_j(f,t)]g_i(t)g_j(y)V_{ij}(u,v,f)e^{i[\theta_i(t)-\theta_j(t)]}$
+$V^{'}_{ij}(u,v,f)$ $=b_{ij}[B_i(f,t)B^*_j(f,t)]g_i(t)g_j(y)V_{ij}(u,v,f)e^{i[\theta_i(t)-\theta_j(t)]}$
 
 ### Correcting Antenna Positions
 First we need to correct for the antenna position by running `gencal`. NRAO monitor antenna positions periodically.

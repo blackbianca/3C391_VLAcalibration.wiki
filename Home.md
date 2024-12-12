@@ -116,3 +116,7 @@ After we run this task, we can call `plotms` on the fluxtable and see that gain 
 
 # Applying calibration
 We now have all correcting elements saved into tables, and we need to apply it to the full observation dataset. We use the `applycal` task for that. Note that visibilities are saved into the _DATA_ column in the .ms file, and running `applycal` will generate another table called _CORRECTED_DATA_. First, we run the task on the fields of the two calibrators. The gaintable entry requires a list with all calibrating factors we computed in the previous steps: antenna positions, flux scales, delay and bandpass. We also add the `gainfield` entry, that requires a list specifying which calibrator field to use, and set the `interp` entry to `nearest`.
+
+Finally, we apply the same task to the target field. In `gainfield`, we put the secondary calibrator, which is close to the target and is also now calibrated. 
+
+We now have fully calibrated visibilities. 

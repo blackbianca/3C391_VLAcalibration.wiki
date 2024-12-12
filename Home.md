@@ -85,4 +85,14 @@ We can now run gaincal again, but this time selecting the bandpass calibrator on
 Last thing to do before bandpass calibration: solving for antenna-based time delays. We run `gaincal` with `calmode='K'`. The solutions span within about 4 nanoseconds, as expected.
 
 ## Bandpass Calibration
+Now we need to tune the answer of the antenna with frequency. The dependence is shown in the following plot.
+
+![amp_vs_channel](https://github.com/user-attachments/assets/41f503ac-5c2f-49dc-9e24-4259b4da0a42)
+
 All observations with VLA are taken in spectral line mode, even if the science is targeted on the continuum. This mode requires bandpass solution to account for gain variations with frequency. So we can run `bandpass` on the bandpass calibrator. Since these are continuum observations, we can combine all scans per each antenna. To do so, we set _solint=inf_ and _combine=scan_, thus combining solutions at all times and scans. _Bandtype='B'_ provides a bandpass solution on a channel-by-channel basis.
+
+After the bandpass calibration, these are the solutions for the gain, for amplitude and phase:
+![gainamp_vs_channel_Antennaea01@W09,ea02@E02,ea03@E09,ea04@W01](https://github.com/user-attachments/assets/74a21823-8f93-49e7-a096-4d0fade491ce)
+![gainphase_vs_channel_Antennaea01@W09,ea02@E02,ea03@E09,ea04@W01](https://github.com/user-attachments/assets/1fd5ea3f-5127-4802-9f8d-05f6415fc369)
+
+

@@ -59,7 +59,7 @@ Finally, we can display all visibilities f ro a single antenna vs time, and see 
 
 # Calibration
 The process of calibration can be further subdivided into pre-calibration steps and calibration itself. All the following steps will act on the calibrators, in order to get an estimate of the correction factors that will later be applied to target observation visibilities. Formally, this can be written in matrix form as:
-$\rho$
+$$V^{'}_{ij}(u,v,f)=b_{ij}[B_i(f,t)B^*_j(f,t)]g_i(t)g_j(y)V_{ij}(u,v,f)e^{i[\theta_i(t)-\theta_j(t)]}$$
 
 ### Correcting Antenna Positions
 First we need to correct for the antenna position by running `gencal`. NRAO monitor antenna positions periodically.

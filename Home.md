@@ -1,17 +1,16 @@
 Welcome to the 3C391_VLAcalibration wiki!
-My idea here to learn about the basics of calibration following the CASA tutorial available at https://casaguides.nrao.edu/index.php/VLA_Continuum_Tutorial_3C391-CASA6.4.1.
+My idea here is to learn about the basics of calibration following the CASA tutorial available at https://casaguides.nrao.edu/index.php/VLA_Continuum_Tutorial_3C391-CASA6.4.1.
 
-# About the source
-3C391 is a SN remnant, first obseved in 1969 by Caswell. It reveals a nonthermal spectrum, an extended brightness distribution and evidence of a shell structure. It also has an X-rays counterpart and traces of a cold gas cloud around it.
+**About the source** 3C391 is a SN remnant, first obseved in 1969 by Caswell. It reveals a nonthermal spectrum, an extended brightness distribution and evidence of a shell structure. It also has an X-rays counterpart and traces of a cold gas cloud around it.
 
-# Outline of the procedure
+### Outline of the procedure
 The observations actually contain several scans.
 * **J1331+3030** = 3C 286 will be used as a **calibrator for amplitudes** and for bandpass calibration. This is scan 0.
 * **J1822-0938** will serve as **phase calibrator**. This is scan 1.
 * **J0319+4130** = 3C 84 will serve as **polarization calibrator**. This is scan 9.
 * 3C391 C1--C7 contain 7 fields surrounding the SNR. These are scan 2-8.
 
-# Observations
+# Getting info about observations
 We start by getting basic info on the observation. We will run the `listobs` task to get observation time, frequency setup, source list, antenna locations. Find the output attached here below. Note that the first scans are dedicated to the calibrators. Also note that for this example we are going to work with a single spectral window. One antenna will need to be flagged because it doesn't have the C-and receiver.
 
 [3C391_listobs.txt](https://github.com/user-attachments/files/18015230/3C391_listobs.txt)
@@ -22,7 +21,7 @@ We can run the task `plotants` to plot the antenna configuration.
 Note that for calibration we want to select antennas close to the center of the array.
 
 
-## Flagging
+# Flagging
 Flagging starts from ruling out the data already reported as bad, if already reported. We set up the `flagdata` task
 * `flagbackup=True` saves a copy of the existing set of flags before entering any new flag
 * `mode='manual'` means that specific data are selected to be edited
@@ -56,10 +55,11 @@ Going back to the bandpass calibrator, we can display the phase vs frequency tre
 
 ![vis_vs_time_antenna](https://github.com/user-attachments/assets/e852a860-1f11-451a-abc6-3b0afc1d30a2)
 
-Finally, we can display all visibilities f ro a single antenna vs time, and see that flagging antennas ea13 and ea15 had some effect, as the visibilites there are missing. There are some missing chunks even with antennas 1, 6 and 13 (ea02, ea08, ea16). Antenna 3 (ea049 is missing the last scan, antenna 23 (ea26) ismissing several towards the end. None of these should be chosen as reference antenna during calibration (see below).
+Finally, we can display all visibilities f ro a single antenna vs time, and see that flagging antennas ea13 and ea15 had some effect, as the visibilites there are missing. There are some missing chunks even with antennas 1, 6 and 13 (ea02, ea08, ea16). Antenna 3 (ea049 is missing the last scan, antenna 23 (ea26) is missing several towards the end. None of these should be chosen as reference antenna during calibration (see below).
 
-# Finding solutions from the calibrator
-At this stage, we want to study the calibratos and find the correcting factors, to be applied to the target later.
+# Calibration
+The process of calibration can be further subdivided into pre-calibration steps and calibration itself. All the following steps will act on the calibrators, in order to get an estimate of the correction factors that will later be applied to target observation visibilities. Formally, this can be written in matrix form as:
+$\rho$
 
 ### Correcting Antenna Positions
 First we need to correct for the antenna position by running `gencal`. NRAO monitor antenna positions periodically.

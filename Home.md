@@ -58,23 +58,31 @@ Going back to the bandpass calibrator, we can display the phase vs frequency tre
 Finally, we can display all visibilities f ro a single antenna vs time, and see that flagging antennas ea13 and ea15 had some effect, as the visibilites there are missing. There are some missing chunks even with antennas 1, 6 and 13 (ea02, ea08, ea16). Antenna 3 (ea049 is missing the last scan, antenna 23 (ea26) is missing several towards the end. None of these should be chosen as reference antenna during calibration (see below).
 
 # Calibration
-The process of calibration can be further subdivided into pre-calibration steps and calibration itself. All the following steps will act on the calibrators, in order to get an estimate of the correction factors that will later be applied to target observation visibilities. Formally, this can be written in matrix form as:
+The process of calibration can be further subdivided into pre-calibration steps and calibration itself. All the following steps will act on the calibrators, in order to get an estimate of the correction factors that will later be applied to target observation visibilities. Formally, this can be written in matrix form as
 
 $V^{obs}_{ij}(u,v,f)=b_{ij}[B_i(f,t)B^T_j(f,t)]g_i(t)g_j(y)V^{true}_{ij}(u,v,f)e^{i[\theta_i(t)-\theta_j(t)]}$
 
-### Correcting Antenna Positions
-First we need to correct for the antenna position by running `gencal`. NRAO monitor antenna positions periodically.
+where:
+* $i,j$ are the indexes for two antennas
+* $g_i$ and $\theta_i$ represent amplitude and phase solutions. Together, they make a complex number called **antenna gain**, and determines the antenna response. Gain depends on time as it varies with atmospheric conditions, temperature and other factors
+* $B_i$ is the complex bandpass solution, that codifies the instrumental response as a function of frequency, but it can vary with time as well
+* b(t) is the baseline term
+
+Now we are going to run tasks that will save solutions to table files, that we'll be able to use later with the target.
+
+### Antenna Positions
+First we need to correct for the antenna position by running `gencal`. NRAO monitor antenna positions periodically. Knowing baselines is fundamental to compute uv distances and they're basically incorporated in the $b_{ij}$ term. When running `gencal`, we specify `caltype='antpos'`.
 
 ### Initial Flux Density Scaling
-Next step is to provide a flux density value for the amplitude calibrator J1331+3030. The scale is already saved into the `setjy` task, so w just need to run it.
+Next step is to provide a flux density value for the amplitude calibrator J1331+3030. The amplitude-flux scale was set long ago by observations of 3C295, and then transferred to a small set of other sources which became primary flux density calibrators, including ours. The correct scale is contained into the `setjy` task, so w just need to run it. Specifying `listmodels=True` will print all available calibrator models. We can choose any model we like and also choose the scale we like the most among the available ones. We set `standard='Perley-Butler 2017'`. We also set `scalebychan=True` to ahve the flux scale vary with channles as well, to mantain the information about the spectral index of the calibrator.
 
 ### Initial Phase Calibration
-We need to do a quick round of phase calibration before going into bandpass calibration. The reason for that is to average over the small variations of phase with time in the bandpass, which may have a huge impact on bandpass calibration. Scans happening at different elevations may present different gain variations. We run `gaincal` with `calmode='p'` to solve for phase versus time for the central channels on all three calibrators. This saves the gain solutions to a table. If we use `plotms` again, we can iterate through the solutions antenna by antenna. The only antenna displaying a weird output is antenna ea05, which phase is oscillating between two states. We add ea05 to flagged antennas, using `flagdata` again.
+We need to do a quick round of phase calibration before going into bandpass calibration. The reason for that is to average over the small variations of phase with time in the bandpass, which may have a huge impact on bandpass calibration. Scans happening at different elevations may present different gain variations. We run `gaincal` with `calmode='p'` to solve for phase versus time for the central channels on all three calibrators. This saves the gain solutions to a table. If we use `plotms` again, we can iterate through the solutions antenna by antenna. The only antenna displaying a weird output is antenna ea05, which phase is oscillating between two states. We add ea05 to flagged antennas, using `flagdata` again. It's also important to specify a spectral window which is good enough, usually we pick the central 10% of the channels, in our case `spw='0:27-36'`, hopefully not affected by RFI.
 
 We can now run gaincal again, but this time selecting the bandpass calibrator only, using the field entry. This is to save into a table the gain solutions for the bandpass calibrator, which we're gonna use later.
 
 ### Delay Calibration
-Last thing to do before bandpass calibration: solving for antenna-based time delays. We run `gaincal` with `calmode='K'`.
+Last thing to do before bandpass calibration: solving for antenna-based time delays. We run `gaincal` with `calmode='K'`. The solutions span within about 4 nanoseconds, as expected.
 
 ## Bandpass Calibration
 All observations with VLA are taken in spectral line mode, even if the science is targeted on the continuum. This mode requires bandpass solution to account for gain variations with frequency. So we can run `bandpass` on the bandpass calibrator. Since these are continuum observations, we can combine all scans per each antenna. To do so, we set _solint=inf_ and _combine=scan_, thus combining solutions at all times and scans. _Bandtype='B'_ provides a bandpass solution on a channel-by-channel basis.

@@ -108,4 +108,11 @@ Note that the lower gain solution values (about 1.0) are the ones of the flux ca
 
 ![ea21_phase](https://github.com/user-attachments/assets/a6c98e7e-7d37-46af-9c51-bba5d3d57d03)
 
-Now, we already know the flux density for the primary/flux calibrator, but we don't know that for the secondary/phase calibrator. We only assumed a point-like model for it. We use the flux calibrator to determine the system response to a source of known flux density and assume that mean gain amplitude are the same for the secondary calibrator as well, thus finding the true flux of the secondary calibrator.To do that, we need to use the `fluxscale` task to define a scale.
+Now, we already know the flux density for the primary/flux calibrator, but we don't know that for the secondary/phase calibrator. We only assumed a point-like model for it. We use the flux calibrator to determine the system response to a source of known flux density and assume that mean gain amplitude are the same for the secondary calibrator as well, thus finding the true flux of the secondary calibrator. To do that, we need to use the `fluxscale` task to define a scale, which will be saved into a flux table. `reference` entry will take in the primary calibrator, while `transfer` will apply the scale to the phase calibrator. 
+
+After we run this task, we can call `plotms` on the fluxtable and see that gain amplitudes are now very close to unity.
+
+
+
+# Applying calibration
+We now have all correcting elements saved into tables, and we need to apply it to the full observation dataset. We use the `applycal` task for that. Note that visibilities are saved into the _DATA_ column in the .ms file, and running `applycal` will generate another table called _CORRECTED_DATA_. First, we run the task on the fields of the two calibrators. The gaintable entry requires a list with all calibrating factors we computed in the previous steps: antenna positions, flux scales, delay and bandpass. We also add the `gainfield` entry, that requires a list specifying which calibrator field to use, and set the `interp` entry to `nearest`.

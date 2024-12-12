@@ -99,9 +99,13 @@ After the bandpass calibration, these are the solutions for amplitude and phase:
 ## Gain calibration
 Next step is to derive $g_i$ and $\theta_i$. Amplitude g is derived by reference to a standard flux density calibrator. Keep in mind that flux calibrators are chosen to be bright and well-known. We start from the flux calibrator and run `gaincal`. We exclude the channels more at the edge of the spectral window, as they have a vey different response in terms of electronics as we can see from the amplitude vs channel plot above. We then perform the same run for the phase calibrator, thus determining the appropriate complex gains for a direction in the sky close to the target source, where the phase calibrator should also be chosen. Note that flux scale is absolute, while phase scale is not, in fact we choose an antenna to be our reference at phase zero, in our case_ea21_.
 
-After these two runs, we can have a look at the gain solutions, which should be smooth as a function of time.
+After these two runs, we can have a look at the gain solutions, which should be smooth as a function of time. For each plot there are two panels, each one referring to a polarization mode.
 
 ![plotms_3c391-G1-phase_Poln0,1](https://github.com/user-attachments/assets/2136657b-2e90-443b-8827-aa369b677f01)
 ![plotms_3c391-G1-amp_Poln0,1](https://github.com/user-attachments/assets/89ee3607-dc7b-4218-9867-a7c954687ae1)
 
-Note that the lower gain solution values (about 1.0) are the ones of the flux calibrator. This means that we're not there yet in terms of scaling. Also note that the antenna chosen as a reference (_ea21_) has phase zero, by definition.
+Note that the lower gain solution values (about 1.0) are the ones of the flux calibrator. This means that we're not there yet in terms of scaling. We also check that the antenna chosen as a reference (_ea21_) has phase zero, as it should be by definition.
+
+![ea21_phase](https://github.com/user-attachments/assets/a6c98e7e-7d37-46af-9c51-bba5d3d57d03)
+
+Now, we already know the flux density for the primary/flux calibrator, but we don't know that for the secondary/phase calibrator. We only assumed a point-like model for it. We use the flux calibrator to determine the system response to a source of known flux density and assume that mean gain amplitude are the same for the secondary calibrator as well, thus finding the true flux of the secondary calibrator.To do that, we need to use the `fluxscale` task to define a scale.

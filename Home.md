@@ -74,7 +74,7 @@ Now we are going to run tasks that will save solutions to table files, that we'l
 First we need to correct for the antenna position by running `gencal`. NRAO monitor antenna positions periodically. Knowing baselines is fundamental to compute uv distances and they're basically incorporated in the $b_{ij}$ term. When running `gencal`, we specify `caltype='antpos'`.
 
 ### Initial Flux Density Scaling
-Next step is to provide a flux density value for the amplitude calibrator J1331+3030. The amplitude-flux scale was set long ago by observations of 3C295, and then transferred to a small set of other sources which became primary flux density calibrators, including ours. The correct scale is contained into the `setjy` task, so w just need to run it. Specifying `listmodels=True` will print all available calibrator models. We can choose any model we like and also choose the scale we like the most among the available ones. We set `standard='Perley-Butler 2017'`. We also set `scalebychan=True` to ahve the flux scale vary with channles as well, to mantain the information about the spectral index of the calibrator.
+Next step is to provide a flux density value for the amplitude calibrator J1331+3030. The amplitude-flux scale was set long ago by observations of 3C295, and then transferred to a small set of other sources which became primary flux density calibrators, including ours. The correct scale is contained into the `setjy` task, so w just need to run it. Specifying `listmodels=True` will print all available calibrator models. We can choose any model we like and also choose the scale we like the most among the available ones. We set `standard='Perley-Butler 2017'`. We also set `scalebychan=True` to ahve the flux scale vary with channles as well, to mantain the information about the spectral index of the calibrator. Note that we did not calibrated amplitudes yet, we have just saved the scale.
 
 ### Initial Phase Calibration
 We need to do a quick round of phase calibration before going into bandpass calibration. The reason for that is to average over the small variations of phase with time in the bandpass, which may have a huge impact on bandpass calibration. Scans happening at different elevations may present different gain variations. We run `gaincal` with `calmode='p'` to solve for phase versus time for the central channels on all three calibrators. This saves the gain solutions to a table. If we use `plotms` again, we can iterate through the solutions antenna by antenna. The only antenna displaying a weird output is antenna ea05, which phase is oscillating between two states. We add ea05 to flagged antennas, using `flagdata` again. It's also important to specify a spectral window which is good enough, usually we pick the central 10% of the channels, in our case `spw='0:27-36'`, hopefully not affected by RFI.
@@ -91,8 +91,17 @@ Now we need to tune the answer of the antenna with frequency. The dependence is 
 
 All observations with VLA are taken in spectral line mode, even if the science is targeted on the continuum. This mode requires bandpass solution to account for gain variations with frequency. So we can run `bandpass` on the bandpass calibrator. Since these are continuum observations, we can combine all scans per each antenna. To do so, we set _solint=inf_ and _combine=scan_, thus combining solutions at all times and scans. _Bandtype='B'_ provides a bandpass solution on a channel-by-channel basis.
 
-After the bandpass calibration, these are the solutions for the gain, for amplitude and phase:
+After the bandpass calibration, these are the solutions for amplitude and phase:
 ![gainamp_vs_channel_Antennaea01@W09,ea02@E02,ea03@E09,ea04@W01](https://github.com/user-attachments/assets/74a21823-8f93-49e7-a096-4d0fade491ce)
 ![gainphase_vs_channel_Antennaea01@W09,ea02@E02,ea03@E09,ea04@W01](https://github.com/user-attachments/assets/1fd5ea3f-5127-4802-9f8d-05f6415fc369)
 
 
+## Gain calibration
+Next step is to derive $g_i$ and $\theta_i$. Amplitude g is derived by reference to a standard flux density calibrator. Keep in mind that flux calibrators are chosen to be bright and well-known. We start from the flux calibrator and run `gaincal`. We exclude the channels more at the edge of the spectral window, as they have a vey different response in terms of electronics as we can see from the amplitude vs channel plot above. We then perform the same run for the phase calibrator, thus determining the appropriate complex gains for a direction in the sky close to the target source, where the phase calibrator should also be chosen. Note that flux scale is absolute, while phase scale is not, in fact we choose an antenna to be our reference at phase zero, in our case_ea21_.
+
+After these two runs, we can have a look at the gain solutions, which should be smooth as a function of time.
+
+![plotms_3c391-G1-phase_Poln0,1](https://github.com/user-attachments/assets/2136657b-2e90-443b-8827-aa369b677f01)
+![plotms_3c391-G1-amp_Poln0,1](https://github.com/user-attachments/assets/89ee3607-dc7b-4218-9867-a7c954687ae1)
+
+Note that the lower gain solution values (about 1.0) are the ones of the flux calibrator. This means that we're not there yet in terms of scaling. Also note that the antenna chosen as a reference (_ea21_) has phase zero, by definition.
